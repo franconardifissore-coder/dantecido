@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dante">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Horarios de Dante</title>
+  <style>
+    :root{color-scheme:light;--ink:#20352e;--muted:#75817b;--green:#3d7058;--green-dark:#2d5a45;--mint:#eaf1e9;--cream:#f6f5f0;--line:#e6e9e2;--white:#fff;--amber:#a16a27}
+    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:32px 18px 48px}
+    .wrap{max-width:680px;margin:0 auto}.topline{display:flex;align-items:center;gap:10px;color:var(--green);font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}.paw{width:32px;height:32px;display:grid;place-items:center;background:var(--mint);border-radius:11px;font-size:17px}
+    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,8vw,52px);letter-spacing:-.04em;line-height:1.04;margin:22px 0 9px;font-weight:500}.intro{color:var(--muted);font-size:16px;margin:0 0 27px;line-height:1.5}
+    .panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 12px 35px #20352e0a}.label{display:block;font-size:13px;font-weight:700;color:#52635a;margin-bottom:10px}.entry{display:flex;gap:10px}.entry input{width:100%;min-width:0;border:1px solid #dfe5dd;border-radius:12px;padding:14px 13px;color:var(--ink);font:inherit;background:#fcfcfa}.entry input:focus{outline:3px solid #dceade;border-color:#76a083}.entry button{border:0;border-radius:12px;background:var(--green);color:white;padding:0 20px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}.entry button:hover{background:var(--green-dark)}
+    .helper{font-size:12px;color:var(--muted);margin:10px 0 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 2px 13px;gap:12px}.section-head h2{font-size:18px;margin:0;font-weight:700;letter-spacing:-.02em}.section-head span{font-size:12px;color:var(--muted)}
+    .next{border-radius:18px;background:var(--green-dark);color:#fff;padding:19px 21px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:16px}.next .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#c9ddd0;font-weight:700}.next .time{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.04em;margin-top:5px}.next .date{font-size:13px;color:#d9e7dd;margin-top:5px}.countdown{text-align:right;font-size:13px;color:#d9e7dd;line-height:1.45}.countdown strong{display:block;color:white;font-size:17px}
+    .list{display:grid;gap:9px}.meal{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 17px}.meal-left{display:flex;align-items:center;gap:13px}.num{width:31px;height:31px;background:var(--mint);color:var(--green-dark);display:grid;place-items:center;border-radius:10px;font-size:13px;font-weight:750}.meal-time{font-size:17px;font-weight:700;letter-spacing:-.02em}.meal-date{font-size:12px;color:var(--muted);margin-top:3px}.tag{font-size:11px;font-weight:700;color:var(--green);background:var(--mint);padding:6px 9px;border-radius:999px}.empty{padding:21px;text-align:center;border:1px dashed #cfd8ce;border-radius:15px;color:var(--muted);font-size:14px;line-height:1.5}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-size:12px;gap:12px}.clear{background:none;border:0;color:#7a6252;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:7px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#20352e;color:white;border-radius:12px;padding:11px 16px;font-size:13px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:480px){body{padding:22px 14px 36px}.panel{padding:18px}.entry{flex-direction:column}.entry button{height:48px}.next{padding:17px}.countdown{font-size:12px}.footer{align-items:flex-start}.meal{padding:13px 14px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topline"><span class="paw">🐾</span> Rutina de Dante</div>
+    <h1>Horarios de comida</h1>
+    <p class="intro">Anotá cuándo fue su última comida y te organizo las próximas.</p>
+
+    <form class="panel" id="mealForm">
+      <label class="label" for="lastMeal">¿A qué hora comió por última vez?</label>
+      <div class="entry"><input id="lastMeal" type="datetime-local" required><button type="submit">Guardar horario</button></div>
+      <p class="helper">Podés cambiarlo cuando quieras. Se guarda automáticamente en este dispositivo.</p>
+    </form>
+
+    <div class="section-head"><h2>Próximas comidas</h2><span>Cada 3 horas</span></div>
+    <section id="schedule" aria-live="polite"></section>
+    <div class="footer"><span id="savedNote">Los horarios se calculan desde la última comida.</span><button class="clear" id="clearBtn" type="button" hidden>Borrar horario</button></div>
+  </main>
+  <div class="toast" id="toast" role="status">Horario actualizado</div>
+  <script>
+    const KEY='dante-last-meal-v1';
+    const form=document.querySelector('#mealForm'), input=document.querySelector('#lastMeal'), schedule=document.querySelector('#schedule'), clearBtn=document.querySelector('#clearBtn'), savedNote=document.querySelector('#savedNote'), toast=document.querySelector('#toast');
+    const pad=n=>String(n).padStart(2,'0');
+    const toLocalInput=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const prettyTime=d=>new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit'}).format(d);
+    const prettyDate=d=>new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(d);
+    function render(){
+      const raw=localStorage.getItem(KEY); clearBtn.hidden=!raw;
+      if(!raw){schedule.innerHTML='<div class="empty">Todavía no hay un horario guardado.<br>Ingresá la última comida de Dante para ver su proyección.</div>';savedNote.textContent='Los horarios se calculan desde la última comida.';return;}
+      const last=new Date(raw);if(Number.isNaN(last.getTime())){localStorage.removeItem(KEY);render();return;}
+      const now=new Date();let nextIndex=Math.max(1,Math.floor((now-last)/10800000)+1);let upcoming=[];
+      for(let i=nextIndex;i<nextIndex+6;i++)upcoming.push(new Date(last.getTime()+i*10800000));
+      const next=upcoming[0],diff=Math.max(0,next-now),hours=Math.floor(diff/3600000),mins=Math.floor((diff%3600000)/60000);
+      schedule.innerHTML=`<div class="next"><div><div class="eyebrow">La próxima es</div><div class="time">${prettyTime(next)}</div><div class="date">${prettyDate(next)}</div></div><div class="countdown">Faltan<strong>${hours ? `${hours} h ` : ''}${mins} min</strong></div></div><div class="list">${upcoming.map((d,i)=>`<div class="meal"><div class="meal-left"><span class="num">${i+1}</span><div><div class="meal-time">${prettyTime(d)}</div><div class="meal-date">${prettyDate(d)}</div></div></div>${i===0?'<span class="tag">Siguiente</span>':''}</div>`).join('')}</div>`;
+      savedNote.textContent=`Última comida: ${prettyDate(last)} · ${prettyTime(last)}`;
+    }
+    form.addEventListener('submit',e=>{e.preventDefault();if(!input.value)return;localStorage.setItem(KEY,new Date(input.value).toISOString());render();toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);});
+    clearBtn.addEventListener('click',()=>{localStorage.removeItem(KEY);input.value='';render();});
+    const existing=localStorage.getItem(KEY);if(existing){const d=new Date(existing);if(!Number.isNaN(d.getTime()))input.value=toLocalInput(d);}
+    render();setInterval(render,30000);
+    if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+  </script>
+</body>
+</html>
