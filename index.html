@@ -26,11 +26,13 @@
     <h1>Horarios de comida</h1>
     <p class="intro">Anotá cuándo fue su última comida y te organizo las próximas.</p>
 
+
     <form class="panel" id="mealForm">
       <label class="label" for="lastMeal">¿A qué hora comió por última vez?</label>
-      <div class="entry"><input id="lastMeal" type="datetime-local" required><button type="submit">Guardar horario</button></div>
+      <div class="entry"><input id="lastMeal" type="time" step="60" required><button type="submit">Guardar horario</button></div>
       <p class="helper">Podés cambiarlo cuando quieras. Se guarda automáticamente en este dispositivo.</p>
     </form>
+
 
     <div class="section-head"><h2>Próximas comidas</h2><span>Cada 3 horas</span></div>
     <section id="schedule" aria-live="polite"></section>
@@ -41,7 +43,8 @@
     const KEY='dante-last-meal-v1';
     const form=document.querySelector('#mealForm'), input=document.querySelector('#lastMeal'), schedule=document.querySelector('#schedule'), clearBtn=document.querySelector('#clearBtn'), savedNote=document.querySelector('#savedNote'), toast=document.querySelector('#toast');
     const pad=n=>String(n).padStart(2,'0');
-    const toLocalInput=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const toLocalInput=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const latestOccurrence=(value,now=new Date())=>{const [hour,minute]=value.split(':').map(Number);const d=new Date(now);d.setHours(hour,minute,0,0);if(d>now)d.setDate(d.getDate()-1);return d;};
     const prettyTime=d=>new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit'}).format(d);
     const prettyDate=d=>new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(d);
     function render(){
@@ -54,7 +57,7 @@
       schedule.innerHTML=`<div class="next"><div><div class="eyebrow">La próxima es</div><div class="time">${prettyTime(next)}</div><div class="date">${prettyDate(next)}</div></div><div class="countdown">Faltan<strong>${hours ? `${hours} h ` : ''}${mins} min</strong></div></div><div class="list">${upcoming.map((d,i)=>`<div class="meal"><div class="meal-left"><span class="num">${i+1}</span><div><div class="meal-time">${prettyTime(d)}</div><div class="meal-date">${prettyDate(d)}</div></div></div>${i===0?'<span class="tag">Siguiente</span>':''}</div>`).join('')}</div>`;
       savedNote.textContent=`Última comida: ${prettyDate(last)} · ${prettyTime(last)}`;
     }
-    form.addEventListener('submit',e=>{e.preventDefault();if(!input.value)return;localStorage.setItem(KEY,new Date(input.value).toISOString());render();toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);});
+    form.addEventListener('submit',e=>{e.preventDefault();if(!input.value)return;localStorage.setItem(KEY,latestOccurrence(input.value).toISOString());render();toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);});
     clearBtn.addEventListener('click',()=>{localStorage.removeItem(KEY);input.value='';render();});
     const existing=localStorage.getItem(KEY);if(existing){const d=new Date(existing);if(!Number.isNaN(d.getTime()))input.value=toLocalInput(d);}
     render();setInterval(render,30000);
@@ -62,3 +65,4 @@
   </script>
 </body>
 </html>
+
