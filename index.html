@@ -9,65 +9,90 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <title>Horarios de Dante</title>
   <style>
-    :root{color-scheme:light;--ink:#20352e;--muted:#75817b;--green:#3d7058;--green-dark:#2d5a45;--mint:#eaf1e9;--cream:#f6f5f0;--line:#e6e9e2;--white:#fff;--amber:#a16a27}
-    *{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:32px 18px 48px}
-    .wrap{max-width:680px;margin:0 auto}.topline{display:flex;align-items:center;gap:10px;color:var(--green);font-size:13px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}.paw{width:32px;height:32px;display:grid;place-items:center;background:var(--mint);border-radius:11px;font-size:17px}
-    h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,8vw,52px);letter-spacing:-.04em;line-height:1.04;margin:22px 0 9px;font-weight:500}.intro{color:var(--muted);font-size:16px;margin:0 0 27px;line-height:1.5}
-    .panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 12px 35px #20352e0a}.label{display:block;font-size:13px;font-weight:700;color:#52635a;margin-bottom:10px}.entry{display:grid;gap:14px}.time-picker{border:1px solid var(--line);background:#fafbf8;border-radius:15px;padding:14px}.picker-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}.picker-caption{font-size:12px;color:var(--muted)}.selected-time{font-size:25px;font-weight:750;letter-spacing:-.04em;color:var(--green-dark);font-variant-numeric:tabular-nums}.option-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:#69776f;margin:12px 0 7px}.hour-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.minute-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.choice{width:100%;min-height:42px;border:1px solid #dfe5dd;border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer;touch-action:manipulation}.choice:hover{border-color:#9bb8a1;background:#f3f7f1}.choice[aria-pressed="true"]{background:var(--green-dark);border-color:var(--green-dark);color:white}.save-button{min-height:48px;border:0;border-radius:12px;background:var(--green);color:white;padding:0 20px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}.save-button:hover{background:var(--green-dark)}
-    .helper{font-size:12px;color:var(--muted);margin:10px 0 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 2px 13px;gap:12px}.section-head h2{font-size:18px;margin:0;font-weight:700;letter-spacing:-.02em}.section-head span{font-size:12px;color:var(--muted)}
-    .next{border-radius:18px;background:var(--green-dark);color:#fff;padding:19px 21px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:16px}.next .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#c9ddd0;font-weight:700}.next .time{font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.04em;margin-top:5px}.next .date{font-size:13px;color:#d9e7dd;margin-top:5px}.countdown{text-align:right;font-size:13px;color:#d9e7dd;line-height:1.45}.countdown strong{display:block;color:white;font-size:17px}
-    .list{display:grid;gap:9px}.meal{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 17px}.meal-left{display:flex;align-items:center;gap:13px}.num{width:31px;height:31px;background:var(--mint);color:var(--green-dark);display:grid;place-items:center;border-radius:10px;font-size:13px;font-weight:750}.meal-time{font-size:17px;font-weight:700;letter-spacing:-.02em}.meal-date{font-size:12px;color:var(--muted);margin-top:3px}.tag{font-size:11px;font-weight:700;color:var(--green);background:var(--mint);padding:6px 9px;border-radius:999px}.empty{padding:21px;text-align:center;border:1px dashed #cfd8ce;border-radius:15px;color:var(--muted);font-size:14px;line-height:1.5}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-size:12px;gap:12px}.clear{background:none;border:0;color:#7a6252;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:7px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#20352e;color:white;border-radius:12px;padding:11px 16px;font-size:13px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:480px){body{padding:22px 14px 36px}.panel{padding:18px}.time-picker{padding:11px}.hour-grid{gap:5px}.choice{min-height:42px;font-size:13px}.save-button{width:100%}.next{padding:17px}.countdown{font-size:12px}.footer{align-items:flex-start}.meal{padding:13px 14px}}
+    :root{color-scheme:light;--ink:#20352e;--muted:#75817b;--green:#3d7058;--green-dark:#2d5a45;--mint:#eaf1e9;--cream:#f6f5f0;--line:#e6e9e2;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:32px 18px 48px}
+    .wrap{max-width:680px;margin:0 auto}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,8vw,52px);letter-spacing:-.04em;line-height:1.04;margin:0 0 24px;font-weight:500}
+    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin-bottom:20px;background:#eceee8;border:1px solid var(--line);border-radius:15px}.tab{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}.tab[aria-selected="true"]{background:#fff;color:var(--green-dark);box-shadow:0 1px 3px #20352e12}body[data-active-tab="paracetamol"] .tab[aria-selected="true"]{color:#a44919}
+    .tracker{--accent:#3d7058;--accent-dark:#2d5a45;--accent-soft:#eaf1e9;--accent-line:#dfe5dd}.tracker[data-theme="orange"]{--accent:#d46b2d;--accent-dark:#a44919;--accent-soft:#fff0e5;--accent-line:#f0d7c6}
+    .panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 12px 35px #20352e0a}.entry{display:grid;gap:14px}.time-picker{border:1px solid var(--line);background:#fafbf8;border-radius:15px;padding:14px}.option-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:#69776f;margin:12px 0 7px}.hour-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.minute-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.choice{width:100%;min-height:42px;border:1px solid var(--accent-line);border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer;touch-action:manipulation}.choice:hover{border-color:var(--accent);background:var(--accent-soft)}.choice[aria-pressed="true"]{background:var(--accent-dark);border-color:var(--accent-dark);color:white}.save-button{min-height:48px;border:0;border-radius:12px;background:var(--accent);color:white;padding:0 20px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}.save-button:hover{background:var(--accent-dark)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 2px 13px;gap:12px}.section-head h2{font-size:18px;margin:0;font-weight:700;letter-spacing:-.02em}.section-head span{font-size:12px;color:var(--muted)}.list{display:grid;gap:9px}.meal{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 17px}.meal-left{display:flex;align-items:center;gap:13px}.num{width:31px;height:31px;background:var(--accent-soft);color:var(--accent-dark);display:grid;place-items:center;border-radius:10px;font-size:13px;font-weight:750}.meal-time{font-size:17px;font-weight:700;letter-spacing:-.02em}.empty{padding:21px;text-align:center;border:1px dashed #cfd8ce;border-radius:15px;color:var(--muted);font-size:14px;line-height:1.5}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-size:12px;gap:12px}.clear{background:none;border:0;color:#7a6252;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:7px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#20352e;color:white;border-radius:12px;padding:11px 16px;font-size:13px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}
+    @media(max-width:480px){body{padding:22px 14px 36px}.panel{padding:18px}.time-picker{padding:11px}.hour-grid{gap:5px}.choice{min-height:42px;font-size:13px}.save-button{width:100%}.footer{align-items:flex-start}.meal{padding:13px 14px}}
   </style>
 </head>
-<body>
+<body data-active-tab="comida">
   <main class="wrap">
-    <h1>Horarios de comida</h1>
+    <h1>Horarios de Dante</h1>
+    <div class="tabs" role="tablist" aria-label="Seguimiento de horarios">
+      <button class="tab" id="tabComida" type="button" role="tab" aria-selected="true" aria-controls="panelComida" tabindex="0">Comida</button>
+      <button class="tab" id="tabParacetamol" type="button" role="tab" aria-selected="false" aria-controls="panelParacetamol" tabindex="-1">Paracetamol</button>
+    </div>
 
-    <form class="panel" id="mealForm">
-      <div class="entry">
-        <input id="lastMeal" type="hidden">
-        <div class="time-picker">
-          <div class="option-label">Hora</div><div class="hour-grid" id="hourOptions" role="group" aria-label="Hora"></div>
-          <div class="option-label">Minutos</div><div class="minute-grid" id="minuteOptions" role="group" aria-label="Minutos"></div>
+    <section class="tracker" id="panelComida" role="tabpanel" aria-labelledby="tabComida">
+      <form class="panel" id="mealForm">
+        <div class="entry">
+          <input id="lastMeal" type="hidden">
+          <div class="time-picker">
+            <div class="option-label">Hora</div><div class="hour-grid" id="hourOptions" role="group" aria-label="Hora"></div>
+            <div class="option-label">Minutos</div><div class="minute-grid" id="minuteOptions" role="group" aria-label="Minutos"></div>
+          </div>
+          <button class="save-button" type="submit">Guardar horario</button>
         </div>
-        <button class="save-button" type="submit">Guardar horario</button>
-      </div>
-    </form>
+      </form>
+      <div class="section-head"><h2>Próximas comidas</h2><span>Cada 3 horas</span></div>
+      <section id="mealSchedule" aria-live="polite"></section>
+      <div class="footer"><span id="mealSavedNote">Los horarios se calculan desde la última comida.</span><button class="clear" id="mealClearBtn" type="button" hidden>Borrar horario</button></div>
+    </section>
 
-    <div class="section-head"><h2>Próximas comidas</h2><span>Cada 3 horas</span></div>
-    <section id="schedule" aria-live="polite"></section>
-    <div class="footer"><span id="savedNote">Los horarios se calculan desde la última comida.</span><button class="clear" id="clearBtn" type="button" hidden>Borrar horario</button></div>
+    <section class="tracker" id="panelParacetamol" data-theme="orange" role="tabpanel" aria-labelledby="tabParacetamol" hidden>
+      <form class="panel" id="paracetamolForm">
+        <div class="entry">
+          <input id="lastParacetamol" type="hidden">
+          <div class="time-picker">
+            <div class="option-label">Hora</div><div class="hour-grid" id="paracetamolHourOptions" role="group" aria-label="Hora"></div>
+            <div class="option-label">Minutos</div><div class="minute-grid" id="paracetamolMinuteOptions" role="group" aria-label="Minutos"></div>
+          </div>
+          <button class="save-button" type="submit">Guardar horario</button>
+        </div>
+      </form>
+      <div class="section-head"><h2>Próximas tomas</h2><span>Cada 6 horas</span></div>
+      <section id="paracetamolSchedule" aria-live="polite"></section>
+      <div class="footer"><span id="paracetamolSavedNote">Los horarios se calculan desde la última toma.</span><button class="clear" id="paracetamolClearBtn" type="button" hidden>Borrar horario</button></div>
+    </section>
   </main>
   <div class="toast" id="toast" role="status">Horario actualizado</div>
   <script>
-    const KEY='dante-last-meal-v1';
-    const form=document.querySelector('#mealForm'), input=document.querySelector('#lastMeal'), hourOptions=document.querySelector('#hourOptions'), minuteOptions=document.querySelector('#minuteOptions'), schedule=document.querySelector('#schedule'), clearBtn=document.querySelector('#clearBtn'), savedNote=document.querySelector('#savedNote'), toast=document.querySelector('#toast');
     const pad=n=>String(n).padStart(2,'0');
     const toLocalInput=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
     const snapQuarter=value=>{let [hour,minute]=value.split(':').map(Number);minute=Math.round(minute/15)*15;if(minute===60){minute=0;hour=(hour+1)%24;}return `${pad(hour)}:${pad(minute)}`;};
     const addHours=(value,hours)=>{const [hour,minute]=value.split(':').map(Number),total=(hour*60+minute+hours*60)%(24*60);return `${pad(Math.floor(total/60))}:${pad(total%60)}`;};
-    let selectedHour=null,selectedMinute=null;
-    hourOptions.innerHTML=Array.from({length:24},(_,hour)=>`<button class="choice" type="button" data-hour="${hour}" aria-pressed="false">${pad(hour)}</button>`).join('');
-    minuteOptions.innerHTML=[0,15,30,45].map(minute=>`<button class="choice" type="button" data-minute="${minute}" aria-pressed="false">${pad(minute)}</button>`).join('');
-    function syncPicker(){hourOptions.querySelectorAll('[data-hour]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.hour)===selectedHour?'true':'false'));minuteOptions.querySelectorAll('[data-minute]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.minute)===selectedMinute?'true':'false'));input.value=selectedHour===null||selectedMinute===null?'':`${pad(selectedHour)}:${pad(selectedMinute)}`;}
-    hourOptions.addEventListener('click',e=>{const button=e.target.closest('[data-hour]');if(!button)return;selectedHour=Number(button.dataset.hour);syncPicker();});
-    minuteOptions.addEventListener('click',e=>{const button=e.target.closest('[data-minute]');if(!button)return;selectedMinute=Number(button.dataset.minute);syncPicker();});
-    function render(){
-      const raw=localStorage.getItem(KEY); clearBtn.hidden=!raw;
-      if(!raw){schedule.innerHTML='<div class="empty">Todavía no hay un horario guardado.<br>Ingresá la última comida de Dante para ver su proyección.</div>';savedNote.textContent='Los horarios se calculan desde la última comida.';return;}
-      let last=raw;
-      if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(last)){const previous=new Date(raw);if(Number.isNaN(previous.getTime())){localStorage.removeItem(KEY);render();return;}last=toLocalInput(previous);}
-      last=snapQuarter(last);localStorage.setItem(KEY,last);
-      const upcoming=Array.from({length:6},(_,i)=>addHours(last,(i+1)*3));
-      schedule.innerHTML=`<div class="list">${upcoming.map((time,i)=>`<div class="meal"><div class="meal-left"><span class="num">${i+1}</span><div><div class="meal-time">${time}</div></div></div></div>`).join('')}</div>`;
-      savedNote.textContent=`Última comida: ${last}`;
+    const validTime=value=>/^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+    function initTracker({key,formId,inputId,hourId,minuteId,scheduleId,clearId,noteId,interval,emptyText,noteText}){
+      const form=document.getElementById(formId),input=document.getElementById(inputId),hourOptions=document.getElementById(hourId),minuteOptions=document.getElementById(minuteId),schedule=document.getElementById(scheduleId),clearBtn=document.getElementById(clearId),savedNote=document.getElementById(noteId),toast=document.getElementById('toast');
+      let selectedHour=null,selectedMinute=null;
+      hourOptions.innerHTML=Array.from({length:24},(_,hour)=>`<button class="choice" type="button" data-hour="${hour}" aria-pressed="false">${pad(hour)}</button>`).join('');
+      minuteOptions.innerHTML=[0,15,30,45].map(minute=>`<button class="choice" type="button" data-minute="${minute}" aria-pressed="false">${pad(minute)}</button>`).join('');
+      function syncPicker(){hourOptions.querySelectorAll('[data-hour]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.hour)===selectedHour?'true':'false'));minuteOptions.querySelectorAll('[data-minute]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.minute)===selectedMinute?'true':'false'));input.value=selectedHour===null||selectedMinute===null?'':`${pad(selectedHour)}:${pad(selectedMinute)}`;}
+      hourOptions.addEventListener('click',event=>{const button=event.target.closest('[data-hour]');if(!button)return;selectedHour=Number(button.dataset.hour);syncPicker();});
+      minuteOptions.addEventListener('click',event=>{const button=event.target.closest('[data-minute]');if(!button)return;selectedMinute=Number(button.dataset.minute);syncPicker();});
+      function render(){
+        const raw=localStorage.getItem(key);clearBtn.hidden=!raw;
+        if(!raw){schedule.innerHTML=`<div class="empty">${emptyText}</div>`;savedNote.textContent=noteText;return;}
+        let last=raw;if(!validTime(last)){const previous=new Date(raw);if(Number.isNaN(previous.getTime())){localStorage.removeItem(key);render();return;}last=toLocalInput(previous);}
+        last=snapQuarter(last);localStorage.setItem(key,last);
+        const upcoming=Array.from({length:6},(_,index)=>addHours(last,(index+1)*interval));
+        schedule.innerHTML=`<div class="list">${upcoming.map((time,index)=>`<div class="meal"><div class="meal-left"><span class="num">${index+1}</span><div><div class="meal-time">${time}</div></div></div></div>`).join('')}</div>`;
+        savedNote.textContent=`Última ${key==='dante-last-meal-v1'?'comida':'toma'}: ${last}`;
+      }
+      form.addEventListener('submit',event=>{event.preventDefault();if(!input.value)return;localStorage.setItem(key,input.value);render();toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);});
+      clearBtn.addEventListener('click',()=>{localStorage.removeItem(key);selectedHour=null;selectedMinute=null;syncPicker();render();});
+      const existing=localStorage.getItem(key);if(existing){let value=existing;if(!validTime(value)){const date=new Date(existing);if(!Number.isNaN(date.getTime()))value=toLocalInput(date);}if(validTime(value))[selectedHour,selectedMinute]=snapQuarter(value).split(':').map(Number);}
+      syncPicker();render();
     }
-    form.addEventListener('submit',e=>{e.preventDefault();if(!input.value)return;localStorage.setItem(KEY,input.value);render();toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);});
-    clearBtn.addEventListener('click',()=>{localStorage.removeItem(KEY);selectedHour=null;selectedMinute=null;syncPicker();render();});
-    const existing=localStorage.getItem(KEY);if(existing){let value=existing;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)){const d=new Date(existing);if(!Number.isNaN(d.getTime()))value=toLocalInput(d);}if(/^([01]\d|2[0-3]):[0-5]\d$/.test(value)){[selectedHour,selectedMinute]=snapQuarter(value).split(':').map(Number);}}
-    syncPicker();
-    render();
+    initTracker({key:'dante-last-meal-v1',formId:'mealForm',inputId:'lastMeal',hourId:'hourOptions',minuteId:'minuteOptions',scheduleId:'mealSchedule',clearId:'mealClearBtn',noteId:'mealSavedNote',interval:3,emptyText:'Todavía no hay un horario guardado.<br>Ingresá la última comida de Dante para ver su proyección.',noteText:'Los horarios se calculan desde la última comida.'});
+    initTracker({key:'dante-last-paracetamol-v1',formId:'paracetamolForm',inputId:'lastParacetamol',hourId:'paracetamolHourOptions',minuteId:'paracetamolMinuteOptions',scheduleId:'paracetamolSchedule',clearId:'paracetamolClearBtn',noteId:'paracetamolSavedNote',interval:6,emptyText:'Todavía no hay un horario guardado.<br>Ingresá la última toma de paracetamol para ver su proyección.',noteText:'Los horarios se calculan desde la última toma.'});
+    const tabs=[...document.querySelectorAll('[role="tab"]')];
+    function activateTab(tab){tabs.forEach(item=>{const active=item===tab;item.setAttribute('aria-selected',active?'true':'false');item.tabIndex=active?0:-1;document.getElementById(item.getAttribute('aria-controls')).hidden=!active;});document.body.dataset.activeTab=tab.id==='tabParacetamol'?'paracetamol':'comida';}
+    tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activateTab(tab));tab.addEventListener('keydown',event=>{if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;event.preventDefault();const next=tabs[(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];activateTab(next);next.focus();});});
     if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
   </script>
 </body>
