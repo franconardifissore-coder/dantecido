@@ -47,6 +47,7 @@
     .nap-table-wrap{border-color:#e5e9e6;border-radius:16px}.nap-table th{background:#f4f6f5;color:#68736c}.nap-table td{border-color:#edf0ee}
     .footer{font-size:12px}.toast{background:#1d2821;border-radius:14px}
     @media(max-width:480px){body{padding:22px 14px 36px}.panel{padding:18px}.tab{font-size:13px}.meal{padding:13px 14px}.nap-manual{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:7px}.nap-manual-submit{padding:0 11px}}
+    .toast{transform:translate(-50%,14px) scale(.96);padding:12px 17px;font-weight:650;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1)}.toast.show{transform:translate(-50%,0) scale(1)}@keyframes savePulse{0%{box-shadow:0 0 0 0 #25845b00}35%{box-shadow:0 0 0 5px #25845b2e}100%{box-shadow:0 0 0 0 #25845b00}}.native-time.saved-flash{animation:savePulse .65s ease-out}@media(prefers-reduced-motion:reduce){.toast{transition:none}.native-time.saved-flash{animation:none}}
   </style>
 </head>
 <body data-active-tab="comida">
@@ -113,8 +114,9 @@
         const upcoming=[last,...Array.from({length:6},(_,index)=>addHours(last,(index+1)*interval))];
         schedule.innerHTML=`<div class="list">${upcoming.map((time,index)=>`<div class="meal"><div class="meal-left">${index===0?'':`<span class="num">${index}</span>`}<div>${index===0?'<div class="meal-state">Registrado</div>':''}<div class="meal-time">${time}</div></div></div></div>`).join('')}</div>`;
       }
-      form.addEventListener('submit',event=>{event.preventDefault();if(!input.value)return;localStorage.setItem(key,input.value);render();toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);});
-      document.getElementById(nowButtonId).addEventListener('click',()=>{input.value=toLocalInput(new Date());localStorage.setItem(key,input.value);render();toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);});
+      function showSaved(){toast.classList.remove('show');input.classList.remove('saved-flash');void input.offsetWidth;input.classList.add('saved-flash');toast.classList.add('show');setTimeout(()=>{toast.classList.remove('show');input.classList.remove('saved-flash');},1800);}
+      form.addEventListener('submit',event=>{event.preventDefault();if(!input.value)return;localStorage.setItem(key,input.value);render();showSaved();});
+      document.getElementById(nowButtonId).addEventListener('click',()=>{input.value=toLocalInput(new Date());localStorage.setItem(key,input.value);render();showSaved();});
       const existing=localStorage.getItem(key);if(existing){let value=existing;if(!validTime(value)){const date=new Date(existing);if(!Number.isNaN(date.getTime()))value=toLocalInput(date);}if(validTime(value)){if(nativeTime)input.value=value;else [selectedHour,selectedMinute]=value.split(':').map(Number);}}
       syncPicker();render();
     }
